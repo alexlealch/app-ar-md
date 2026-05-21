@@ -100,6 +100,17 @@ document.addEventListener('DOMContentLoaded', () => {
   let mediaRecorder = null;
   let recordedChunks = [];
 
+  // Resetear rotación de fábrica al encontrar el marcador
+  targets.forEach(targetEl => {
+    targetEl.addEventListener('targetFound', () => {
+      const model = targetEl.querySelector('a-gltf-model');
+      if (model) {
+        // Devuelve el modelo a su rotación original (0,0,0) especificada en index.html
+        model.setAttribute('rotation', '0 0 0');
+      }
+    });
+  });
+
   // --- TOOLS LOGIC ---
 
   btnFlashlight.addEventListener('click', async () => {
