@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>WebAR - A-Frame & MindAR</title>
+
+  <!-- Importamos A-Frame y MindAR desde CDN para evitar problemas de dependencias nativas (canvas) -->
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+  <!-- A-Frame Extras para animaciones GLTF -->
+  <script src="https://cdn.jsdelivr.net/gh/c-frame/aframe-extras@7.2.0/dist/aframe-extras.min.js"></script>
+
+  <link rel="stylesheet" href="./style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <!-- Botón para desplegar menú -->
+  <div id="menu-toggle">⚙️ Menú</div>
+
+  <!-- Capa de UI (Panel de Configuración) -->
+  <div id="ui-container" class="ui-container collapsed">
+    <div class="panel">
+
+      <div class="section">
+        <label class="section-title">CALIDAD DE SEÑAL</label>
+        <div class="signal-bar">
+          <div class="signal-fill" style="width: 20%; background-color: #f44336;"></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <label class="section-title">HERRAMIENTAS</label>
+        <div class="tools-grid">
+          <button class="tool-btn" id="btn-flashlight">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+            <span>Linterna</span>
+          </button>
+          <button class="tool-btn" id="btn-photo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+              <circle cx="12" cy="13" r="4"></circle>
+            </svg>
+            <span>Foto</span>
+          </button>
+          <button class="tool-btn" id="btn-video">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <polygon points="23 7 16 12 23 17 23 7"></polygon>
+              <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+            </svg>
+            <span>Video+Mic</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Contenedor AR (A-Frame + MindAR) -->
+  <!-- Se utilizará el archivo target local -->
+  <a-scene mindar-image="imageTargetSrc: ./targets/targets.mind; filterMinCF: 0.0001; filterBeta: 1; missTolerance: 10;"
+    color-space="sRGB" renderer="colorManagement: true, physicallyCorrectLights: true, alpha: true"
+    vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
+
+    <a-assets>
+      <!-- Carga de múltiples assets genéricos -->
+      <a-asset-item id="asset1" src="./models/asset1.glb"></a-asset-item>
+      <a-asset-item id="asset2" src="./models/asset2.glb"></a-asset-item>
+      <!-- Si tienes más modelos, añádelos aquí como asset3, asset4... -->
+    </a-assets>
+
+    <a-camera position="0 0 0" look-controls="enabled: false" id="ar-camera"></a-camera>
+
+    <!-- Target 0 (Primera imagen en targets.mind) -->
+    <a-entity mindar-image-target="targetIndex: 0" class="ar-target" id="target-0">
+      <a-entity class="content-wrapper" fixed-to-camera>
+        <a-gltf-model src="#asset1" position="0 0 0" scale="0.5 0.5 0.5" rotation="0 0 0" animation-mixer="clip: *;" touch-rotator></a-gltf-model>
+      </a-entity>
+    </a-entity>
+
+    <!-- Target 1 (Segunda imagen en targets.mind) -->
+    <a-entity mindar-image-target="targetIndex: 1" class="ar-target" id="target-1">
+      <a-entity class="content-wrapper" fixed-to-camera>
+        <a-gltf-model src="#asset2" position="0 0 0" scale="1.0 1.0 1.0" rotation="0 0 0" animation-mixer="clip: *;" touch-rotator></a-gltf-model>
+      </a-entity>
+    </a-entity>
+
+    <!-- Si tienes un tercer target (targetIndex: 2), puedes copiar el bloque de arriba y cambiar a asset3 -->
+
+  </a-scene>
+
+  <script type="module" src="./main.js"></script>
+</body>
+
+</html>
